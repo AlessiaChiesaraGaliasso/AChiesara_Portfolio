@@ -1,0 +1,35 @@
+function switchTab(id, el) {
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-' + id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openTab(id) {
+  ['salem','mr','mtg'].forEach(tid => {
+    document.getElementById('tab-'+tid).style.display = tid === id ? '' : 'none';
+  });
+  if (['salem','mr','mtg'].includes(id)) document.getElementById('tab-'+id).style.display = '';
+  const tab = document.getElementById('tab-' + id);
+  if (tab) switchTab(id, tab);
+}
+
+function toggleSem(el) {
+  el.nextElementSibling.classList.toggle('open');
+}
+
+function toggleTheme() {
+  document.body.classList.toggle('light');
+  const isLight = document.body.classList.contains('light');
+  document.getElementById('theme-btn').textContent = isLight ? '☽ Dark' : '☀ Light';
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem('theme') === 'light') {
+    document.body.classList.add('light');
+    const btn = document.getElementById('theme-btn');
+    if (btn) btn.textContent = '☽ Dark';
+  }
+});
